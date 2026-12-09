@@ -28,7 +28,7 @@ function Sidebar({ onNavigate }) {
           <Boxes className="h-5 w-5" />
         </div>
         <div>
-          <p className="text-sm font-semibold text-white">RAG Assistant</p>
+          <p className="text-sm font-semibold text-white">RAG Assistant</p> 
           <p className="text-xs text-slate-400">Codebase Intelligence</p>
         </div>
       </div>
