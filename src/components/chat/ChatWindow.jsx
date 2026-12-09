@@ -3,7 +3,13 @@ import { SendHorizontal } from 'lucide-react'
 import ChatMessage from './ChatMessage'
 import LoadingSpinner from '../common/LoadingSpinner'
 
-function ChatWindow({ messages = [], loading = false, onSend, repositoryName }) {
+function ChatWindow({
+  messages = [],
+  loading = false,
+  onSend,
+  repositoryName,
+  disabled = false,
+}) {
   const [input, setInput] = useState('')
   const bottomRef = useRef(null)
 
@@ -14,19 +20,19 @@ function ChatWindow({ messages = [], loading = false, onSend, repositoryName }) 
   const handleSubmit = (event) => {
     event.preventDefault()
     const value = input.trim()
-    if (!value || loading) return
+    if (!value || loading || disabled) return
     onSend?.(value)
     setInput('')
   }
 
   return (
-    <div className="flex h-[calc(100vh-11rem)] min-h-[520px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="flex h-[calc(100vh-16rem)] min-h-[520px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="border-b border-slate-200 px-4 py-3">
         <p className="text-sm font-medium text-slate-900">Ask about your codebase</p>
         <p className="text-xs text-slate-500">
           {repositoryName
             ? `Scoped to ${repositoryName}`
-            : 'Answers include citations and source snippets'}
+            : 'Select a repository to enable grounded answers'}
         </p>
       </div>
 
@@ -34,7 +40,9 @@ function ChatWindow({ messages = [], loading = false, onSend, repositoryName }) 
         {messages.length === 0 && !loading ? (
           <div className="flex h-full items-center justify-center">
             <p className="max-w-sm text-center text-sm text-slate-500">
-              Ask how a feature works, where a function lives, or how a flow is implemented.
+              {disabled
+                ? 'Choose a registered and indexed repository first.'
+                : 'Ask how a feature works, where a function lives, or how a flow is implemented.'}
             </p>
           </div>
         ) : null}
@@ -63,13 +71,17 @@ function ChatWindow({ messages = [], loading = false, onSend, repositoryName }) 
                 handleSubmit(e)
               }
             }}
-            placeholder="Ask a question about your code..."
+            placeholder={
+              disabled
+                ? 'Select a repository to ask a question...'
+                : 'Ask a question about your code...'
+            }
             className="max-h-32 min-h-[42px] flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none"
-            disabled={loading}
+            disabled={loading || disabled}
           />
           <button
             type="submit"
-            disabled={loading || !input.trim()}
+            disabled={loading || disabled || !input.trim()}
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label="Send message"
           >

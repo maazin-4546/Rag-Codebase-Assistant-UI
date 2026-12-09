@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Markdown from 'react-markdown'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import SourceCitation from './SourceCitation'
 
@@ -10,7 +11,7 @@ function ChatMessage({ message }) {
     sources = [],
   } = message || {}
   const isUser = role === 'user'
-  const [sourcesOpen, setSourcesOpen] = useState(false)
+  const [sourcesOpen, setSourcesOpen] = useState(true)
 
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
@@ -21,7 +22,13 @@ function ChatMessage({ message }) {
             : 'border border-slate-200 bg-white text-slate-800'
         }`}
       >
-        <p className="whitespace-pre-wrap">{content}</p>
+        {isUser ? (
+          <p className="whitespace-pre-wrap">{content}</p>
+        ) : (
+          <div className="prose prose-sm max-w-none prose-p:my-2 prose-pre:bg-slate-950 prose-pre:text-slate-100">
+            <Markdown>{content}</Markdown>
+          </div>
+        )}
 
         {!isUser && citations.length > 0 ? (
           <div className="mt-3 flex flex-wrap gap-2">

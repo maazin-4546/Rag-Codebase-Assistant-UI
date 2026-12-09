@@ -1,6 +1,16 @@
+import { mapUiStatus } from '../../utils/repository'
+
 const STATUS_MAP = {
   up_to_date: {
-    label: 'Up to date',
+    label: 'Indexed',
+    className: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
+  },
+  indexed: {
+    label: 'Indexed',
+    className: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
+  },
+  completed: {
+    label: 'Completed',
     className: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
   },
   behind: {
@@ -8,6 +18,10 @@ const STATUS_MAP = {
     className: 'bg-amber-50 text-amber-700 ring-amber-600/20',
   },
   indexing: {
+    label: 'Indexing',
+    className: 'bg-violet-50 text-violet-700 ring-violet-600/20',
+  },
+  running: {
     label: 'Indexing',
     className: 'bg-violet-50 text-violet-700 ring-violet-600/20',
   },
@@ -19,14 +33,23 @@ const STATUS_MAP = {
     label: 'Pending',
     className: 'bg-slate-100 text-slate-600 ring-slate-500/20',
   },
+  ready: {
+    label: 'Ready',
+    className: 'bg-sky-50 text-sky-700 ring-sky-600/20',
+  },
   connected: {
     label: 'Connected',
+    className: 'bg-sky-50 text-sky-700 ring-sky-600/20',
+  },
+  available: {
+    label: 'Available',
     className: 'bg-sky-50 text-sky-700 ring-sky-600/20',
   },
 }
 
 function StatusBadge({ status = 'pending', label }) {
-  const config = STATUS_MAP[status] || STATUS_MAP.pending
+  const mapped = mapUiStatus(status)
+  const config = STATUS_MAP[status] || STATUS_MAP[mapped] || STATUS_MAP.pending
 
   return (
     <span

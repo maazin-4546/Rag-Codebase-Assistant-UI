@@ -1,28 +1,46 @@
 import { env } from '../config/env'
+import { getApiErrorMessage } from '../utils/apiError'
 
 async function request(path, options = {}) {
   const { body, headers, ...rest } = options
 
-  const response = await fetch(`${env.apiBaseUrl}${path}`, {
-    headers: {
-      Accept: 'application/json',
-      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-      ...headers,
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    ...rest,
-  })
+  let response
+  try {
+    response = await fetch(`${env.apiBaseUrl}${path}`, {
+      headers: {
+        Accept: 'application/json',
+        ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...headers,
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...rest,
+    })
+  } catch (error) {
+    throw new Error(
+      getApiErrorMessage(error) ||
+        'Unable to reach the API. Check that the backend is running.',
+    )
+  }
 
   if (!response.ok) {
-    let message = `Request failed with status ${response.status}`
+    let errorPayload = null
     try {
-      const errorBody = await response.json()
-      message = errorBody.detail || errorBody.message || message
+      errorPayload = await response.json()
     } catch {
-      const text = await response.text()
-      if (text) message = text
+      try {
+        const text = await response.text()
+        errorPayload = text ? { message: text } : null
+      } catch {
+        errorPayload = null
+      }
     }
-    throw new Error(message)
+
+    const message = getApiErrorMessage(errorPayload) ||
+      `Request failed with status ${response.status}`
+    const err = new Error(message)
+    err.status = response.status
+    err.detail = errorPayload?.detail
+    throw err
   }
 
   if (response.status === 204) return null

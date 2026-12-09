@@ -1,12 +1,13 @@
 import api from './api'
 
 export const chatService = {
-  ask: ({ question, repositoryId, sessionId } = {}) =>
-    api.post('/ask', {
-      question,
+  ask({ repositoryId, question, topK = 5 } = {}) {
+    return api.post('/ask', {
       repository_id: repositoryId,
-      session_id: sessionId,
-    }),
+      question,
+      top_k: topK,
+    })
+  },
 }
 
 export default chatService

@@ -3,7 +3,13 @@ import RepositoryCard from './RepositoryCard'
 import LoadingSpinner from '../common/LoadingSpinner'
 import EmptyState from '../common/EmptyState'
 
-function RepositoryList({ repositories = [], loading = false }) {
+function RepositoryList({
+  repositories = [],
+  loading = false,
+  indexingId = '',
+  onSelect,
+  onIndex,
+}) {
   if (loading) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white py-16">
@@ -17,7 +23,7 @@ function RepositoryList({ repositories = [], loading = false }) {
       <EmptyState
         icon={FolderGit2}
         title="No repositories connected"
-        description="Connect a GitHub repository to start indexing and asking questions."
+        description="Register a GitHub repository URL to start indexing and asking questions."
       />
     )
   }
@@ -25,7 +31,13 @@ function RepositoryList({ repositories = [], loading = false }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {repositories.map((repo) => (
-        <RepositoryCard key={repo.id} repository={repo} />
+        <RepositoryCard
+          key={repo.id}
+          repository={repo}
+          onSelect={onSelect}
+          onIndex={onIndex}
+          indexing={indexingId === repo.id}
+        />
       ))}
     </div>
   )
