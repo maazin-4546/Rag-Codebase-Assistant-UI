@@ -33,7 +33,7 @@ function Sidebar({ onNavigate }) {
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-4">
+      <nav className="flex-1 space-y-1 px-3 py-4 position-fixed">
         {navItems.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
