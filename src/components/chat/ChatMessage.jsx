@@ -8,6 +8,7 @@ function ChatMessage({ message }) {
     content = '',
     citations = [],
     sources = [],
+    citationValidation,
   } = message || {}
   const isUser = role === 'user'
   const [sourcesOpen, setSourcesOpen] = useState(false)
@@ -22,6 +23,12 @@ function ChatMessage({ message }) {
         }`}
       >
         <p className="whitespace-pre-wrap">{content}</p>
+
+        {!isUser && citationValidation ? (
+          <p className="mt-2 text-[11px] tracking-wide text-slate-400 uppercase">
+            Citations: {citationValidation.replaceAll('_', ' ')}
+          </p>
+        ) : null}
 
         {!isUser && citations.length > 0 ? (
           <div className="mt-3 flex flex-wrap gap-2">

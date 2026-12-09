@@ -1,11 +1,15 @@
 import api from './api'
 
+/**
+ * POST /api/v1/ask
+ * Stateless RAG Q&A — conversation history is kept on the client only.
+ */
 export const chatService = {
-  ask: ({ question, repositoryId, sessionId } = {}) =>
+  ask: ({ repositoryId, question, topK = 5 } = {}) =>
     api.post('/ask', {
-      question,
       repository_id: repositoryId,
-      session_id: sessionId,
+      question,
+      top_k: topK,
     }),
 }
 

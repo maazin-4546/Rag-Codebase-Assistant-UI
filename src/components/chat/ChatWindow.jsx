@@ -3,9 +3,16 @@ import { SendHorizontal } from 'lucide-react'
 import ChatMessage from './ChatMessage'
 import LoadingSpinner from '../common/LoadingSpinner'
 
-function ChatWindow({ messages = [], loading = false, onSend, repositoryName }) {
+function ChatWindow({
+  messages = [],
+  loading = false,
+  onSend,
+  repositoryName,
+  disabled = false,
+}) {
   const [input, setInput] = useState('')
   const bottomRef = useRef(null)
+  const inputDisabled = loading || disabled
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -14,7 +21,7 @@ function ChatWindow({ messages = [], loading = false, onSend, repositoryName }) 
   const handleSubmit = (event) => {
     event.preventDefault()
     const value = input.trim()
-    if (!value || loading) return
+    if (!value || inputDisabled) return
     onSend?.(value)
     setInput('')
   }
@@ -63,13 +70,17 @@ function ChatWindow({ messages = [], loading = false, onSend, repositoryName }) 
                 handleSubmit(e)
               }
             }}
-            placeholder="Ask a question about your code..."
+            placeholder={
+              disabled && !loading
+                ? 'Select an indexed repository to ask…'
+                : 'Ask a question about your code...'
+            }
             className="max-h-32 min-h-[42px] flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none"
-            disabled={loading}
+            disabled={inputDisabled}
           />
           <button
             type="submit"
-            disabled={loading || !input.trim()}
+            disabled={inputDisabled || !input.trim()}
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label="Send message"
           >
